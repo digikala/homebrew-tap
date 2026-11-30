@@ -1,6 +1,6 @@
 cask "reroute" do
-  version "0.1.0-beta"
-  sha256 "4a1e0504bb9db0a796591677d27a81d5b1aa231a7e71c957782e106204ee8dd6"
+  version "0.1.1-beta"
+  sha256 "854193174705842a4044207245ec72a4f914f354df389122052f35e180c1b826"
 
   url "https://github.com/digikala/reroute/releases/download/v#{version}/Reroute-#{version}-arm64.dmg"
   name "Reroute"
