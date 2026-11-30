@@ -1,23 +1,32 @@
-# Homebrew tap for Reroute
+# Digikala's Homebrew tap
 
-[Reroute](https://digikala.github.io/reroute/) is an HTTP(S) debugging proxy for macOS: the gate your app's traffic runs through.
-
-```bash
-brew install --cask digikala/reroute/reroute
-```
-
-That installs `Reroute.app` into Applications and puts the `reroute` command, the same app in a terminal, on your PATH.
-
-Reroute is not notarized. If macOS says the app is damaged, run once:
+Casks and formulae for Digikala's tools. Add the tap once, then install what you need:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Reroute.app
+brew tap digikala/tap
 ```
 
-## Update the cask after a release
+| Package | Install | What it is |
+| --- | --- | --- |
+| [Reroute](https://digikala.github.io/reroute/) | `brew install --cask digikala/tap/reroute` | HTTP(S) debugging proxy for macOS, with the `reroute` command on the PATH |
+
+Homebrew asks once to trust a third-party tap: `brew trust digikala/tap`.
+
+## Layout
+
+- `Casks/<name>.rb`: macOS apps, installed from their disk images or zips.
+- `Formula/<name>.rb`: command-line tools built or downloaded from source.
+
+## Update a cask after a release
 
 ```bash
-./bump.sh 0.2.0
+./bump.sh reroute 0.2.0
 ```
 
-It reads the disk image's checksum from the GitHub release and rewrites `Casks/reroute.rb`; commit and push the result. `brew livecheck reroute` also reports when the release is newer than the cask.
+It takes the cask's name and the new version, reads the asset's checksum from the GitHub release named in the cask, and rewrites `Casks/<name>.rb`; commit and push the result. `brew livecheck --tap digikala/tap` reports casks whose upstream release is newer.
+
+## Add a package
+
+1. Write `Casks/<name>.rb` or `Formula/<name>.rb` (`brew create --cask <url>` or `brew create <url>` gives a start).
+2. Check it: `brew style --fix digikala/tap/<name>` and `brew audit --online digikala/tap/<name>`.
+3. Install it once from the tap to see it work, then commit and push. Add a row to the table above.
