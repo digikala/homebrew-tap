@@ -8,7 +8,7 @@ brew install --cask digikala/reroute/reroute
 
 That installs `Reroute.app` into Applications and puts the `reroute` command, the same app in a terminal, on your PATH.
 
-Reroute is not notarized. If macOS says the app is damaged, install with `--no-quarantine`, or run once:
+Reroute is not notarized. If macOS says the app is damaged, run once:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Reroute.app

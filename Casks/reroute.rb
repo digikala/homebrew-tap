@@ -4,7 +4,7 @@ cask "reroute" do
 
   url "https://github.com/digikala/reroute/releases/download/v#{version}/Reroute-#{version}-arm64.dmg"
   name "Reroute"
-  desc "HTTP(S) debugging proxy: capture, mock, redirect, script and expose an app's traffic"
+  desc "HTTP(S) debugging proxy: capture, mock, redirect and script an app's traffic"
   homepage "https://digikala.github.io/reroute/"
 
   livecheck do
@@ -13,7 +13,7 @@ cask "reroute" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Reroute.app"
   # The terminal UI ships inside the app; `reroute` on the PATH is what `install cli` in the app would link.
