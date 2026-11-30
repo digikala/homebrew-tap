@@ -10,7 +10,7 @@ brew tap digikala/tap
 | --- | --- | --- |
 | [Reroute](https://digikala.github.io/reroute/) | `brew install --cask digikala/tap/reroute` | HTTP(S) debugging proxy for macOS, with the `reroute` command on the PATH |
 
-Homebrew asks once to trust a third-party tap: `brew trust digikala/tap`.
+Homebrew asks once to trust a third-party tap: `brew trust digikala/tap`. The apps are signed with a Developer ID and notarized, so they open without a warning.
 
 ## Layout
 

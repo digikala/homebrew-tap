@@ -24,12 +24,4 @@ cask "reroute" do
     "~/Library/Saved Application State/com.reroute.desktop.savedState",
   ]
 
-  caveats do
-    <<~EOS
-      Reroute is not notarized. If macOS says it is damaged, install with
-        brew install --cask --no-quarantine digikala/reroute/reroute
-      or run once:
-        xattr -dr com.apple.quarantine #{appdir}/Reroute.app
-    EOS
-  end
 end
