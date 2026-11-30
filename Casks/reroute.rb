@@ -23,5 +23,4 @@ cask "reroute" do
     "~/Library/Application Support/Reroute",
     "~/Library/Saved Application State/com.reroute.desktop.savedState",
   ]
-
 end
