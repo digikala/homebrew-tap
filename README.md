@@ -19,6 +19,10 @@ Homebrew asks once to trust a third-party tap: `brew trust digikala/tap`. The ap
 
 ## Update a cask after a release
 
+Nothing to do: the Bump casks workflow (`.github/workflows/bump.yml`) runs every hour, reads the latest GitHub release of each cask's project and, when the cask is behind, bumps it and pushes the commit. To skip the wait, run it by hand: `gh workflow run bump.yml -R digikala/homebrew-tap`.
+
+It uses `bump.sh`, which also works on its own:
+
 ```bash
 ./bump.sh reroute 0.2.0
 ```

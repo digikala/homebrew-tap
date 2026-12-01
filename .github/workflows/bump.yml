@@ -1,0 +1,54 @@
+# Keeps the casks at their latest releases: every hour it reads the latest GitHub release
+# of each cask's project and, when the cask is behind, runs bump.sh and pushes the result.
+# Nothing in the projects' own repositories triggers it; run it by hand to skip the wait
+# (Actions → Bump casks → Run workflow, or `gh workflow run bump.yml`).
+
+name: Bump casks
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  # To push the bumped casks.
+  contents: write
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    name: Point the casks at their latest releases
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Bump the casks that are behind
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for cask in Casks/*.rb; do
+            name="$(basename "$cask" .rb)"
+            # Only casks whose url is a GitHub release asset; bump.sh handles no others.
+            repo="$(sed -n -E 's#^  url "https://github.com/([^/]+/[^/]+)/releases/download/.*#\1#p' "$cask")"
+            if [ -z "$repo" ]; then
+              echo "$name: not a GitHub release, skipped"
+              continue
+            fi
+            current="$(sed -n 's/^  version "\(.*\)"$/\1/p' "$cask")"
+            # The latest release, as GitHub marks it: drafts and prereleases are not it.
+            tag="$(gh api "repos/$repo/releases/latest" --jq .tag_name)"
+            latest="${tag#v}"
+            if [ "$latest" = "$current" ]; then
+              echo "$name: $current is the latest"
+              continue
+            fi
+            ./bump.sh "$name" "$latest"
+            git commit --quiet --all --message "$name $latest"
+          done
+          git push
